@@ -14,8 +14,8 @@ class SortAssets
 {
     public function handle(Request $request, Closure $next): mixed
     {
-        usort(Nova::$scripts, fn (Script $left, Script $right) => $right->name() === 'nova-dashboard');
-        usort(Nova::$styles, fn (Style $left, Style $right) => $right->name() === 'nova-dashboard');
+        usort(Nova::$scripts, fn (Script $left, Script $right) => ($right->name() === 'nova-dashboard') <=> ($left->name() === 'nova-dashboard'));
+        usort(Nova::$styles, fn (Style $left, Style $right) => ($right->name() === 'nova-dashboard') <=> ($left->name() === 'nova-dashboard'));
 
         return $next($request);
     }
