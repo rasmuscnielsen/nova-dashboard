@@ -11,7 +11,7 @@ trait GuessCaller
 {
     protected Dashboard|Resource $caller;
 
-    public function __construct(Dashboard|Resource $caller = null)
+    public function __construct(Dashboard|Resource|null $caller = null)
     {
         if ($caller) {
 
